@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MilkSpace — Direktori Peternak &amp; Marketplace Produk Susu Lokal</title>
+  <meta name="description" content="MilkSpace menghubungkan peternak sapi perah, produsen UMKM olahan susu, dan konsumen dalam satu tempat. Cari susu segar, yoghurt, keju, dan kefir langsung dari sumber terpercaya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="MilkSpace Beranda">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="#164A2C" />
+            <path d="M18 9C18 9 12 16.2 12 21C12 24.3137 14.6863 27 18 27C21.3137 27 24 24.3137 24 21C24 16.2 18 9 18 9Z" fill="#FFFFFF" />
+            <path d="M15.8 20.5C15.8 22.1 16.8 23.2 18 23.5" stroke="#164A2C" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">MilkSpace</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#jelajahi">Jelajahi</a>
+        <a href="#peternak">Profil Peternak</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#untuk-penjual">Untuk Penjual</a>
+        <a href="#kontak">Kontak</a>
+        <a href="admin.html" class="nav-admin-link">Admin <span class="nav-badge" id="adminPendingBadge" hidden>0</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnDemoModal">Demo B2B</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnRegisterSeller">Daftar Peternak</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#jelajahi">Jelajahi Produk</a>
+      <a href="#peternak">Profil Peternak</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#untuk-penjual">Untuk Penjual</a>
+      <a href="#kontak">Kontak</a>
+      <a href="admin.html">Admin Verifikasi <span class="nav-badge" id="adminPendingBadgeMobile" hidden>0</span></a>
+      <div class="mobile-nav-ctas">
+        <button type="button" class="btn btn-outline" id="btnDemoModalMobile">Ajukan Demo B2B</button>
+        <button type="button" class="btn btn-primary" id="btnRegisterSellerMobile">Daftar Peternak Gratis</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (Sesuai Mockup + Proposisi Nilai Unik di Awal) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">DARI SUMBER TERPERCAYA · AGRITECH &amp; MARKETPLACE SUSU</p>
+          <h1>Produk susu segar, langsung dari sekitar Anda.</h1>
+          <p class="hero-subtitle">
+            Temukan peternak sapi perah dan UMKM olahan susu lokal dalam satu tempat.
+            Fokus pada sumber produk, transparansi pengolahan, dan koneksi langsung untuk rumah tangga maupun kafe.
+          </p>
+
+          <!-- Search bar dari mockup -->
+          <form class="search-box" id="heroSearchForm" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="heroSearchInput"
+              placeholder="Cari susu, keju, yoghurt, atau kota (mis. Semarang)..."
+              aria-label="Cari produk susu atau lokasi"
+            />
+            <button type="submit" class="btn btn-primary">Cari produk</button>
+          </form>
+
+          <!-- Quick search chips -->
+          <div class="quick-chips" aria-label="Pencarian populer">
+            <span class="chip-label">Populer:</span>
+            <button type="button" class="chip" data-filter-location="Semarang">Susu segar Semarang</button>
+            <button type="button" class="chip" data-filter-category="Yoghurt">Yoghurt UMKM</button>
+            <button type="button" class="chip" data-filter-category="Keju">Keju artisan</button>
+            <button type="button" class="chip" data-filter-search="Grosir">Pasokan Kafe (B2B)</button>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-stat">
+              <strong>6 Kota</strong>
+              <span>Semarang, Bogor, Bandung &amp; sekitarnya</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-stat">
+              <strong>100% Langsung</strong>
+              <span>Terhubung ke peternak &amp; koperasi</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-stat">
+              <strong>Info Lengkap</strong>
+              <span>Suhu simpan, produksi &amp; kapasitas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Hero Showcase (menggantikan placeholder lingkaran dengan ilustrasi & infografis interaktif) -->
+        <div class="hero-visual" aria-label="Ilustrasi alur sumber susu terpercaya">
+          <div class="hero-circle-bg" aria-hidden="true"></div>
+
+          <div class="visual-card visual-card-main">
+            <div class="visual-badge">TERVERIFIKASI SUMBERNYA</div>
+            <div class="visual-illustration">
+              <svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="260" height="150" rx="16" fill="#F3ECE1" />
+                <ellipse cx="130" cy="126" rx="74" ry="12" fill="#E6DEC8" />
+                <!-- Milk Bottle -->
+                <rect x="64" y="46" width="44" height="74" rx="10" fill="#FFFFFF" stroke="#DCE5DC" stroke-width="2" />
+                <rect x="74" y="34" width="24" height="14" rx="4" fill="#164A2C" />
+                <rect x="70" y="68" width="32" height="32" rx="6" fill="#EAF2EA" />
+                <text x="86" y="83" text-anchor="middle" fill="#164A2C" font-size="8" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">SUSU</text>
+                <text x="86" y="93" text-anchor="middle" fill="#164A2C" font-size="7" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">SEGAR</text>
+                <!-- Cheese -->
+                <path d="M126 116V78L178 66V116H126Z" fill="#EED16D" />
+                <path d="M126 78L178 66L194 76L142 88L126 78Z" fill="#F6DF8B" />
+                <path d="M178 66L194 76V106L178 116V66Z" fill="#DFBD4E" />
+                <circle cx="148" cy="100" r="5" fill="#DFBD4E" />
+                <circle cx="166" cy="92" r="4" fill="#DFBD4E" />
+                <text x="152" y="108" text-anchor="middle" fill="#6F5408" font-size="9" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">KEJU</text>
+                <!-- Fresh leaves -->
+                <path d="M210 50C220 42 232 45 232 56C232 66 220 72 210 66C207 60 207 54 210 50Z" fill="#2A7548" />
+              </svg>
+            </div>
+            <div class="visual-meta">
+              <div>
+                <strong>Peternakan Gunungpati · Semarang</strong>
+                <span>Kapasitas 350 L/hari · Suhu rantai dingin 4°C</span>
+              </div>
+              <span class="status-pill">Buka Pesanan</span>
+            </div>
+          </div>
+
+          <div class="visual-float visual-float-top">
+            <span class="float-icon" aria-hidden="true">📍</span>
+            <div>
+              <strong>Pencarian Berbasis Lokasi</strong>
+              <span>Temukan peternak terdekat &lt; 10 km</span>
+            </div>
+          </div>
+
+          <div class="visual-float visual-float-bottom">
+            <span class="float-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Kualitas &amp; Produksi Jelas</strong>
+              <span>Tanggal perah, izin usaha &amp; pengiriman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk & Filter (Sesuai Mockup "Temukan yang Anda butuhkan") -->
+    <section class="section catalog-section" id="jelajahi">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2>Temukan yang Anda butuhkan</h2>
+            <p class="section-subtitle">Jelajahi produk susu segar dan olahan UMKM langsung dari penjual lokal.</p>
+          </div>
+          <div class="view-switch" role="tablist" aria-label="Mode tampilan">
+            <button type="button" class="switch-btn active" data-view="products" role="tab" aria-selected="true">Katalog Produk</button>
+            <button type="button" class="switch-btn" data-view="farmers" role="tab" aria-selected="false">Direktori Peternak</button>
+          </div>
+        </div>
+
+        <!-- Filter bar persis seperti mockup -->
+        <div class="filter-bar">
+          <div class="filter-controls">
+            <div class="select-wrap">
+              <label for="categoryFilter" class="sr-only">Kategori produk</label>
+              <select id="categoryFilter" aria-label="Filter kategori">
+                <option value="all">Semua kategori</option>
+                <option value="Susu Segar">Susu Segar</option>
+                <option value="Susu Pasteurisasi">Susu Pasteurisasi</option>
+                <option value="Yoghurt">Yoghurt</option>
+                <option value="Keju">Keju Artisan</option>
+                <option value="Kefir & Olahan">Kefir &amp; Olahan</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="locationFilter" class="sr-only">Lokasi penjual</label>
+              <select id="locationFilter" aria-label="Filter lokasi">
+                <option value="all">Lokasi: Semua</option>
+                <option value="Semarang">Lokasi: Semarang</option>
+                <option value="Bogor">Lokasi: Bogor</option>
+                <option value="Depok">Lokasi: Depok</option>
+                <option value="Bandung">Lokasi: Bandung</option>
+                <option value="Boyolali">Lokasi: Boyolali</option>
+                <option value="Malang">Lokasi: Malang</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="sortFilter" class="sr-only">Urutkan hasil</label>
+              <select id="sortFilter" aria-label="Urutkan produk">
+                <option value="nearest">Urutkan: Terdekat</option>
+                <option value="price-asc">Urutkan: Harga Termurah</option>
+                <option value="rating-desc">Urutkan: Rating Tertinggi</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn-reset" id="resetFiltersBtn" hidden>Reset filter</button>
+          </div>
+
+          <div class="results-count" id="resultsCount">12 produk ditemukan</div>
+        </div>
+
+        <!-- Grid Produk -->
+        <div class="catalog-grid" id="productGrid"></div>
+
+        <!-- Grid Direktori Peternak (saat tab Direktori Peternak dipilih) -->
+        <div class="farmers-grid" id="farmerDirectoryGrid" hidden></div>
+
+        <!-- Bar footer katalog seperti mockup -->
+        <div class="catalog-footer-note">
+          <span>MilkSpace · Marketplace &amp; direktori sumber susu lokal</span>
+          <span class="note-action">Klik kartu produk untuk melihat info kualitas &amp; menghubungi penjual →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil Peternak Pilihan (Konsep ala Mamikos) -->
+    <section class="section farmers-showcase" id="peternak">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="pill-tag">PROFIL USAHA ALA MAMIKOS</span>
+            <h2>Kenali peternak &amp; produsen susu di balik produk</h2>
+            <p class="section-subtitle">
+              Setiap peternak memiliki halaman profil lengkap berisi foto usaha, lokasi, kapasitas pasokan harian, dokumen verifikasi, dan kontak pemesanan langsung.
+            </p>
+          </div>
+          <a href="#jelajahi" class="btn btn-outline" id="openFarmersTabBtn">Lihat Semua Peternak</a>
+        </div>
+
+        <div class="farmers-featured-grid" id="featuredFarmersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Infografis Masalah -> Solusi & Fitur Utama (Saran Tugas: Visual & Manfaat Utama) -->
+    <section class="section visual-solution-section" id="solusi">
+      <div class="container">
+        <div class="section-center-header">
+          <span class="pill-tag">MENGAPA MILKSPACE HADIR?</span>
+          <h2>Menjawab masalah rantai pasok susu dari hulu ke hilir</h2>
+          <p class="section-subtitle">
+            Dirancang khusus untuk menjawab tantangan nyata peternak lokal, produsen UMKM olahan susu, serta konsumen rumahan dan bisnis kuliner.
+          </p>
+        </div>
+
+        <div class="problem-solution-grid">
+          <article class="ps-card">
+            <div class="ps-icon" aria-hidden="true">📡</div>
+            <div class="ps-problem">Masalah 1: Peternak sulit menjangkau pembeli luar sekitar &amp; bergantung pengepul</div>
+            <h3>Jangkauan Pasar Lebih Luas</h3>
+            <p>Peternak dapat mempublikasikan profil usaha, harga transparan, dan menerima pesanan langsung dari konsumen maupun kafe.</p>
+          </article>
+
+          <article class="ps-card">
+            <div class="ps-icon" aria-hidden="true">🗺️</div>
+            <div class="ps-problem">Masalah 2: Informasi lokasi, harga, dan stok tersebar tidak terpusat</div>
+            <h3>Direktori Terpadu Berbasis Lokasi</h3>
+            <p>Konsumen cukup mencari berdasarkan kota (mis. Semarang), kategori produk, dan jarak pengiriman dalam satu situs web.</p>
+          </article>
+
+          <article class="ps-card">
+            <div class="ps-icon" aria-hidden="true">🧀</div>
+            <div class="ps-problem">Masalah 3: Promosi UMKM yoghurt &amp; keju kurang optimal di banyak saluran</div>
+            <h3>Etalase Khusus Olahan Susu</h3>
+            <p>Produsen yoghurt, kefir, dan keju artisan mendapat katalog khusus yang memudahkan konsumen menemukan produk turunan susu.</p>
+          </article>
+
+          <article class="ps-card">
+            <div class="ps-icon" aria-hidden="true">❄️</div>
+            <div class="ps-problem">Masalah 4: Pembeli ragu soal penyimpanan, tanggal produksi &amp; penanganan</div>
+            <h3>Transparansi Kualitas &amp; Distribusi</h3>
+            <p>Setiap produk menampilkan metode pengolahan, suhu penyimpanan, tanggal produksi, serta verifikasi penjual terpercaya.</p>
+          </article>
+        </div>
+
+        <!-- Keunggulan dibanding Marketplace Biasa -->
+        <div class="comparison-box">
+          <div class="comparison-header">
+            <span class="pill-tag pill-tag-dark">KEUNGGULAN UNIK</span>
+            <h3>Berfokus pada <em>Sumber Produk</em>, bukan sekadar barang</h3>
+          </div>
+          <div class="comparison-grid">
+            <div class="comp-col comp-other">
+              <h4>Marketplace Umum</h4>
+              <ul>
+                <li>Hanya menonjolkan harga &amp; promo barang</li>
+                <li>Sulit mengetahui lokasi peternak asli &amp; jarak kirim</li>
+                <li>Tidak ada info kapasitas pasokan harian untuk kafe/resto</li>
+                <li>Minim detail tanggal perah, pasteurisasi, dan rantai dingin</li>
+              </ul>
+            </div>
+            <div class="comp-col comp-milkspace">
+              <h4>MilkSpace</h4>
+              <ul>
+                <li>Berfokus pada direktori peternak &amp; asal sumber susu</li>
+                <li>Pencarian berdasarkan kota, jarak pengiriman &amp; kategori</li>
+                <li>Profil usaha ala Mamikos dengan kapasitas pasokan (B2B &amp; B2C)</li>
+                <li>Info pengolahan, suhu simpan, dokumen verifikasi &amp; kontak langsung</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Kerja (Infografis 3 Langkah) -->
+    <section class="section steps-section" id="cara-kerja">
+      <div class="container">
+        <div class="section-center-header">
+          <span class="pill-tag">CARA KERJA SEDERHANA</span>
+          <h2>Pesan susu segar atau jalin pasokan dalam 3 langkah</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Cari Produk &amp; Lokasi Terdekat</h3>
+            <p>Ketik kota Anda seperti Semarang atau pilih kategori susu segar, pasteurisasi, yoghurt, keju, hingga kefir.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Cek Kualitas &amp; Profil Peternak</h3>
+            <p>Tinjau tanggal produksi, suhu penyimpanan, kapasitas harian, serta lencana verifikasi usaha peternak.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Hubungi &amp; Pesan Langsung</h3>
+            <p>Tanyakan stok, harga grosir, jadwal pengiriman dingin, atau kontrak pasokan rutin langsung ke penjual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Untuk Penjual & Model Bisnis -->
+    <section class="section seller-section" id="untuk-penjual">
+      <div class="container seller-banner">
+        <div class="seller-copy">
+          <span class="pill-tag pill-tag-light">UNTUK PETERNAK &amp; UMKM OLAHAN SUSU</span>
+          <h2>Punya peternakan atau usaha olahan susu? Gabung gratis di MilkSpace.</h2>
+          <p>
+            Pada tahap awal, pendaftaran peternak dan UMKM <strong>100% gratis</strong> agar semakin banyak produsen lokal mudah ditemukan oleh pembeli rumah tangga, kafe, restoran, dan pelaku usaha kuliner.
+          </p>
+          <div class="seller-benefits">
+            <span>✓ Halaman profil usaha lengkap</span>
+            <span>✓ Katalog produk &amp; harga grosir</span>
+            <span>✓ Terhubung langsung ke pembeli B2C &amp; B2B</span>
+          </div>
+          <div class="seller-cta-row">
+            <button type="button" class="btn btn-light" id="btnRegisterSellerBanner">Daftar Sebagai Penjual Gratis</button>
+            <button type="button" class="btn btn-outline-light" id="btnBusinessModel">Lihat Model Kemitraan</button>
+          </div>
+        </div>
+
+        <div class="business-cards">
+          <div class="biz-mini-card">
+            <strong>Tahap Awal: Gratis Daftar</strong>
+            <span>Peternak &amp; UMKM langsung mendapat profil usaha dan etalase produk tanpa biaya pendaftaran.</span>
+          </div>
+          <div class="biz-mini-card">
+            <strong>Program Unggulan &amp; Kemitraan</strong>
+            <span>Tersedia opsi promosi produk unggulan, langganan fitur analitik, serta kemitraan koperasi, kafe, dan restoran.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informasi Kontak & Ajakan Bertindak (Saran Tugas: Kontak Jelas & CTA) -->
+    <section class="section contact-section" id="kontak">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="pill-tag">HUBUNGI KAMI</span>
+          <h2>Siap bekerja sama atau butuh pasokan susu rutin?</h2>
+          <p class="section-subtitle">
+            Tim MilkSpace siap membantu calon pembeli, pemilik kafe/restoran, koperasi susu, maupun peternak yang ingin bergabung atau mencoba demo platform.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">💬</span>
+              <div>
+                <strong>WhatsApp Layanan &amp; Kemitraan</strong>
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">+62 812-3456-7890</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">✉️</span>
+              <div>
+                <strong>Email Resmi</strong>
+                <a href="mailto:halo@milkspace.id">halo@milkspace.id</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong>Area Operasional Awal</strong>
+                <span>Semarang, Boyolali, Bogor, Depok, Bandung &amp; Malang</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">🕒</span>
+              <div>
+                <strong>Jam Operasional Admin</strong>
+                <span>Senin – Sabtu, 08.00 – 17.00 WIB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Kirim Pesan / Permintaan Demo</h3>
+          <div class="form-group">
+            <label for="contactName">Nama Lengkap / Nama Usaha</label>
+            <input type="text" id="contactName" required placeholder="Contoh: Budi / Kopi Senja Semarang" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactRole">Peran Anda</label>
+              <select id="contactRole">
+                <option value="Konsumen Rumah Tangga">Konsumen Rumah Tangga</option>
+                <option value="Kafe / Restoran / UMKM Kuliner">Kafe / Restoran / UMKM Kuliner</option>
+                <option value="Peternak Sapi Perah">Peternak Sapi Perah</option>
+                <option value="Produsen Olahan Susu">Produsen Olahan Susu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contactCity">Kota</label>
+              <input type="text" id="contactCity" required placeholder="Semarang" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contactWhatsApp">Nomor WhatsApp / Email</label>
+            <input type="text" id="contactWhatsApp" required placeholder="0812xxxx atau email@domain.com" />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Kebutuhan Anda</label>
+            <textarea id="contactMessage" rows="3" required placeholder="Tulis kebutuhan pasokan susu, pertanyaan produk, atau permintaan demo..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Kirim Pesan Sekarang</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">MilkSpace</span>
+        <p>Platform direktori peternak sapi perah dan marketplace produk susu lokal Indonesia.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#jelajahi">Katalog Produk</a>
+        <a href="#peternak">Direktori Peternak</a>
+        <a href="#solusi">Tentang &amp; Solusi</a>
+        <a href="#untuk-penjual">Daftar Penjual</a>
+        <a href="#kontak">Kontak</a>
+        <a href="admin.html">Admin Verifikasi</a>
+      </div>
+      <p class="footer-copy">© 2026 MilkSpace · Prototipe Platform Agritech &amp; UMKM Susu Lokal</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Produk & Profil Peternak -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="Tutup detail">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar Peternak / Demo B2B -->
+  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle" hidden>
+    <div class="modal-dialog modal-dialog-sm">
+      <button type="button" class="modal-close" id="closeActionModal" aria-label="Tutup modal">✕</button>
+      <div id="actionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

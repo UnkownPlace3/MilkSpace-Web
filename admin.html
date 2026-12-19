@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Verifikasi — MilkSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Kembali ke beranda MilkSpace">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="#164A2C" />
+            <path d="M18 9C18 9 12 16.2 12 21C12 24.3137 14.6863 27 18 27C21.3137 27 24 24.3137 24 21C24 16.2 18 9 18 9Z" fill="#FFFFFF" />
+            <path d="M15.8 20.5C15.8 22.1 16.8 23.2 18 23.5" stroke="#164A2C" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">MilkSpace</span>
+        <span class="admin-role-pill">Panel Admin</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Kembali ke Halaman Publik</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">Reset Data Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Header Admin -->
+      <section class="admin-header-card">
+        <div>
+          <span class="pill-tag">PUSAT VERIFIKASI &amp; PENDAFTARAN</span>
+          <h1>Kelola Verifikasi Produk, Peternak &amp; Mitra B2B</h1>
+          <p class="section-subtitle">
+            Tinjau produk susu yang baru didaftarkan, verifikasi profil peternak/UMKM, dan pantau seluruh calon mitra B2B (kafe, restoran, bakery).
+          </p>
+        </div>
+        <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+      </section>
+
+      <!-- Main Section Tabs: Produk Baru / Pendaftar Peternak / Pendaftar B2B -->
+      <div class="admin-section-tabs" role="tablist" aria-label="Menu utama admin">
+        <button type="button" class="admin-tab active" data-section="products" role="tab" aria-selected="true">
+          Verifikasi Produk <span class="tab-count" id="tabCountProducts">0</span>
+        </button>
+        <button type="button" class="admin-tab" data-section="farmers" role="tab" aria-selected="false">
+          Pendaftar Peternak <span class="tab-count" id="tabCountFarmers">0</span>
+        </button>
+        <button type="button" class="admin-tab" data-section="b2b" role="tab" aria-selected="false">
+          Pendaftar B2B <span class="tab-count" id="tabCountB2B">0</span>
+        </button>
+      </div>
+
+      <!-- Filter Bar Admin -->
+      <div class="admin-toolbar">
+        <div class="status-pills" id="statusFilterGroup"></div>
+
+        <div class="admin-search-group">
+          <input
+            type="search"
+            id="adminSearchInput"
+            placeholder="Cari nama produk, peternak, usaha B2B, atau kota..."
+            aria-label="Cari data admin"
+          />
+          <select id="adminCityFilter" aria-label="Filter kota">
+            <option value="all">Semua Kota</option>
+            <option value="Semarang">Semarang</option>
+            <option value="Bogor">Bogor</option>
+            <option value="Depok">Depok</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Boyolali">Boyolali</option>
+            <option value="Malang">Malang</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <section id="adminListContainer" class="admin-list" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="margin-top:48px;">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">MilkSpace Admin</span>
+        <p>Sistem verifikasi internal produk susu, profil peternak, dan kemitraan B2B.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Lihat Halaman Publik</a>
+        <a href="index.html#jelajahi">Katalog Publik</a>
+      </div>
+      <p class="footer-copy">© 2026 MilkSpace · Terhubung langsung dengan penyimpanan lokal browser (localStorage)</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
+
